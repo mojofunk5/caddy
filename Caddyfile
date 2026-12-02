@@ -50,3 +50,24 @@ hobbs.bssd.co.uk {
         file_server
     }
 }
+
+thebonneyrainbow.co.uk, www.thebonneyrainbow.co.uk {
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    }
+
+    # Static holding page, deployed by hand with deploy.sh in bonney-rainbow-holding.
+    handle {
+        root * /srv/bonney-holding/current
+        header Cache-Control "no-cache"
+        file_server
+    }
+    handle_errors {
+        root * /srv/bonney-holding/current
+        rewrite * /404.html
+        file_server
+    }
+}
