@@ -14,6 +14,7 @@ services:
       # request, so a symlink swap takes effect immediately, no restart needed.
       - /opt/things-ui:/srv/things-ui:ro
       - /opt/hobbs-ui:/srv/hobbs-ui:ro
+      - /opt/bonney-holding:/srv/bonney-holding:ro
     networks:
       # One shared Caddy for the whole VPS (not one per frontend repo - two Caddy containers can't
       # both bind host ports 80/443). Needs both apps' networks to reach each by container name for
